@@ -30,6 +30,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Chrome's sandbox needs unprivileged user namespaces for the PDF render, and
+      # the runner image still restricts them through AppArmor. Checked again on
+      # 2026-12-08 by dropping this line: the build died with "No usable sandbox!".
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - run: npm run validate
       - run: npm run build
       - uses: actions/configure-pages@v5
