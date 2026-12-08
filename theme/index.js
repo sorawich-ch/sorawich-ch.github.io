@@ -278,7 +278,7 @@ export function createTheme({ lang = 'en', pdfName = '', noindex = false } = {})
       <article class="co" id="employer-${i}">
         <header class="co-h">
           <h3>${esc(group.name)}</h3>
-          <p class="co-meta">${[group.description && esc(group.description), employerSpan(group.roles, fmt)]
+          <p class="co-meta">${[group.description && md(group.description), employerSpan(group.roles, fmt)]
             .filter(Boolean).join(' · ')}</p>
         </header>
         <ol class="roles">${group.roles.map((role) => `
