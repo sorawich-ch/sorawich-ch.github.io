@@ -199,7 +199,9 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
      row labels off mid-word. Measured as the least that fits them all whole. */
   .gl{--gl-label:13.5rem}
   .gl-label{font-size:.66rem}
-  .gl figcaption{display:none}
+  /* The caption is what says a hollow bar is freelance work, so paper needs it
+     as much as the screen does; it was only hidden here to save a line. */
+  .gl figcaption{font-size:.62rem;margin-bottom:7pt}
   .gl-scroll{overflow:visible;background:none}
   .gl-inner{min-width:0}
   .gl,.gl-grp{break-inside:avoid}

@@ -190,11 +190,11 @@
       "keywords": ["Go (Golang)", "Python", "C#", "TypeScript", "JavaScript", "SQL", "Shell", "Elixir", "Elm"]
     },
     {
-      "name": "Backend",
+      "name": "ฝั่งเซิร์ฟเวอร์",
       "keywords": ["Fiber", "Gin", "Echo", "Uber Fx", "ASP.NET Core", "FastAPI", "Node.js", "Fastify", "Phoenix", "REST APIs"]
     },
     {
-      "name": "Frontend",
+      "name": "ฝั่งหน้าเว็บ",
       "keywords": ["React", "Next.js", "HTML", "CSS / SCSS", "Tailwind", "shadcn/ui", "Bootstrap"]
     },
     {
@@ -202,15 +202,15 @@
       "keywords": ["MongoDB", "PostgreSQL", "MySQL", "Redis", "Google BigQuery"]
     },
     {
-      "name": "Messaging และการเชื่อมต่อระบบ",
+      "name": "การรับส่งข้อความและการเชื่อมต่อระบบ",
       "keywords": ["Kafka", "Transactional outbox", "Pub/Sub", "SAP SFTP integration", "LINE Messaging API", "Server-Sent Events"]
     },
     {
-      "name": "Cloud และ DevOps",
+      "name": "คลาวด์และ DevOps",
       "keywords": ["Docker", "Kubernetes", "Helm", "Istio", "KEDA", "Kong", "HashiCorp Vault", "GitLab CI", "Huawei Cloud", "GCP (GKE)", "AWS", "Caddy", "Git", "Linux"]
     },
     {
-      "name": "Observability",
+      "name": "การติดตามสถานะระบบ",
       "keywords": ["OpenTelemetry", "Prometheus", "Grafana", "zap"]
     },
     {

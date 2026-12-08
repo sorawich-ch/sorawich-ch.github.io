@@ -18,7 +18,7 @@ const LABELS = {
     json: 'JSON Resume', awardedBy: 'Awarded by', issuedBy: 'Issued by', skip: 'Skip to experience',
     yr: 'yr', mo: 'mo', contact: 'Contact',
     glance: (year) => `${year} to now at a glance`, now: 'now',
-    glanceNote: 'Each bar is a role or a project. Pick one to jump to it.',
+    glanceNote: 'Each bar is a role or a project, outlined if freelance or my own. Pick one to jump to it.',
   },
   th: {
     eyebrow: 'เรซูเม่', experience: 'ประสบการณ์', projects: 'โปรเจกต์', awards: 'รางวัล',
@@ -28,7 +28,7 @@ const LABELS = {
     json: 'JSON Resume', awardedBy: 'ได้รับจาก', issuedBy: 'ออกโดย', skip: 'ข้ามไปยังประสบการณ์',
     yr: 'ปี', mo: 'เดือน', contact: 'ติดต่อ',
     glance: (year) => `ภาพรวมตั้งแต่ ${year} ถึงปัจจุบัน`, now: 'ปัจจุบัน',
-    glanceNote: 'แต่ละแท่งคือหนึ่งบทบาทหรือหนึ่งโปรเจกต์ กดเพื่อข้ามไปอ่านรายละเอียด',
+    glanceNote: 'แต่ละแท่งคือหนึ่งบทบาทหรือหนึ่งโปรเจกต์ แท่งโปร่งคืองานฟรีแลนซ์หรือโปรเจกต์ส่วนตัว กดเพื่อข้ามไปอ่านรายละเอียด',
   },
 }
 
@@ -89,7 +89,14 @@ function makeFormatters(lang) {
     if (months) parts.push(`${months} ${L.mo}`)
     return parts.join(' ')
   }
-  return { date, duration, range: (s, e) => `${date(s)} – ${date(e)}` }
+  // A role dated to the year only, that started and ended inside one year, would
+  // otherwise read "2017 – 2017".
+  const range = (s, e) => {
+    const from = date(s)
+    const to = date(e)
+    return from === to ? from : `${from} – ${to}`
+  }
+  return { date, duration, range }
 }
 
 // Consecutive entries at the same employer become one block, so a company with
