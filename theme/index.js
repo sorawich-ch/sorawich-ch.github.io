@@ -11,7 +11,7 @@ import { css } from './css.js'
 
 const LABELS = {
   en: {
-    eyebrow: 'Résumé', experience: 'Experience', projects: 'Projects', awards: 'Awards',
+    eyebrow: 'Resume', experience: 'Experience', projects: 'Projects', awards: 'Awards',
     skills: 'Skills', education: 'Education', certificates: 'Certificates', languages: 'Languages',
     present: 'Present', location: 'Location', nowAt: 'Now at', download: 'Download PDF',
     json: 'JSON Resume', awardedBy: 'Awarded by', issuedBy: 'Issued by', skip: 'Skip to experience',
