@@ -56,6 +56,10 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
 .blk>h2{font-family:var(--mono);font-size:.67rem;letter-spacing:.14em;text-transform:uppercase;
   color:var(--ink-3);padding-bottom:.5rem;border-bottom:1px solid var(--line)}
 .blk li{padding:.7rem 0;border-bottom:1px solid var(--line)}
+/* A rule under an entry separates it from the next entry's detail lines. An
+   entry that is only a name has none, so the rule would hang under nothing. */
+.blk li.bare{padding:.3rem 0;border-bottom:0}
+.nb{white-space:nowrap}
 .blk .t{font-size:.9rem;font-weight:600}
 .blk .s{font-family:var(--mono);font-size:.7rem;color:var(--ink-3);margin-top:.15rem}
 
@@ -191,7 +195,9 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
   .award{border-radius:0;border:none;border-left:2pt solid var(--accent);padding:0 0 0 9pt}
   .hl li,.lede,.tags li{max-width:none}
   .sk{gap:5pt 14pt}
-  .gl{--gl-label:11.5rem}
+  /* Narrower than on screen, but wider than it used to be: the column was cutting
+     row labels off mid-word. Measured as the least that fits them all whole. */
+  .gl{--gl-label:13.5rem}
   .gl-label{font-size:.66rem}
   .gl figcaption{display:none}
   .gl-scroll{overflow:visible;background:none}

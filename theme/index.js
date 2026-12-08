@@ -13,7 +13,8 @@ const LABELS = {
   en: {
     eyebrow: 'Resume', experience: 'Experience', projects: 'Projects', awards: 'Awards',
     skills: 'Skills', education: 'Education', certificates: 'Certificates', languages: 'Languages',
-    present: 'Present', location: 'Location', nowAt: 'Now at', download: 'Download PDF',
+    present: 'Present', location: 'Location', country: 'Thailand',
+    nowAt: 'Now at', download: 'Download PDF',
     json: 'JSON Resume', awardedBy: 'Awarded by', issuedBy: 'Issued by', skip: 'Skip to experience',
     yr: 'yr', mo: 'mo', contact: 'Contact',
     glance: (year) => `${year} to now at a glance`, now: 'now',
@@ -22,7 +23,8 @@ const LABELS = {
   th: {
     eyebrow: 'เรซูเม่', experience: 'ประสบการณ์', projects: 'โปรเจกต์', awards: 'รางวัล',
     skills: 'ทักษะ', education: 'การศึกษา', certificates: 'ใบรับรอง', languages: 'ภาษา',
-    present: 'ปัจจุบัน', location: 'ที่อยู่', nowAt: 'ทำงานที่', download: 'ดาวน์โหลด PDF',
+    present: 'ปัจจุบัน', location: 'ที่อยู่', country: 'ประเทศไทย',
+    nowAt: 'ทำงานที่', download: 'ดาวน์โหลด PDF',
     json: 'JSON Resume', awardedBy: 'ได้รับจาก', issuedBy: 'ออกโดย', skip: 'ข้ามไปยังประสบการณ์',
     yr: 'ปี', mo: 'เดือน', contact: 'ติดต่อ',
     glance: (year) => `ภาพรวมตั้งแต่ ${year} ถึงปัจจุบัน`, now: 'ปัจจุบัน',
@@ -34,8 +36,20 @@ const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ESCAPES[c])
 
 // Just enough inline markdown for the fields that use it; everything else is escaped.
+// Chrome breaks Thai lines with ICU's Thai dictionary, which does not hold every
+// word here and splits the ones it misses at a guessed point: "โปรเจกต์" came out
+// as "โปรเจ" at the end of a line and "กต์" at the start of the next. Measured each
+// candidate by narrowing a box until Chrome wrapped it; these are the words whose
+// preferred break falls inside the word. The fix is markup rather than an edit to
+// the text, so what a reader copies out stays what the JSON says.
+const THAI_WHOLE_WORDS = ['คริปโตเคอร์เรนซี', 'เคอร์เรนซี', 'ปฏิบัติการ', 'คอมมิชชัน', 'โปรโมชั่น', 'โปรเจกต์', 'ใบรับรอง']
+// Longest first, so the alternation takes คริปโตเคอร์เรนซี whole instead of its tail.
+const thaiWholeWord = new RegExp([...THAI_WHOLE_WORDS].sort((a, b) => b.length - a.length).join('|'), 'g')
+
+// Only prose goes through md(), never an attribute, so a span is safe to add here.
 const md = (value) =>
   esc(value)
+    .replace(thaiWholeWord, '<span class="nb">$&</span>')
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" rel="noopener">$1</a>')
@@ -51,11 +65,14 @@ function makeFormatters(lang) {
     month: 'short', year: 'numeric', timeZone: 'UTC',
   })
   const L = LABELS[lang]
+  // en-GB abbreviates September to "Sept", the only four-letter month among
+  // three-letter ones; in the mono date lines it visibly fails to line up.
+  const short = (value) => month.format(value).replace(/\bSept\b/, 'Sep')
   const date = (value) => {
     if (!value) return L.present
     if (isYearOnly(value)) return value
     const match = /^(\d{4}-\d{2})/.exec(value)
-    return match ? month.format(new Date(`${match[1]}-01T00:00:00Z`)) : value
+    return match ? short(new Date(`${match[1]}-01T00:00:00Z`)) : value
   }
   // Counts the end month too, so Feb–Jul reads as 6 months the way LinkedIn shows it.
   const duration = (start, end) => {
@@ -204,8 +221,14 @@ function glanceChart({ work, projects }, L, fmt) {
   const at = (month) => (((month - from) / months) * 100).toFixed(2)
   const width = (entry) => Math.max(((entry.end - entry.start + 1) / months) * 100, 0.7).toFixed(2)
 
+  // The chart is an index: a row only has to be recognisable, and the section it
+  // links to carries the full heading. The Thai names each gloss themselves with
+  // the English one in brackets, which is what pushed those rows past the column
+  // and had them cut off mid-word. The whole label stays in the title attribute.
+  const rowLabel = (label) => label.replace(/\s*\([^()]*\)\s*$/, '')
+
   const bar = (entry, kind) => `<a class="gl-row ${kind}${entry.open ? ' open' : ''}" href="${entry.href}"
-      title="${esc(entry.label)} · ${esc(entry.range)}"><span class="gl-label">${esc(entry.label)}</span>
+      title="${esc(entry.label)} · ${esc(entry.range)}"><span class="gl-label">${esc(rowLabel(entry.label))}</span>
       <span class="gl-track"><i style="left:${at(entry.start)}%;width:${width(entry)}%"></i></span></a>`
 
   const years = []
@@ -268,7 +291,7 @@ export function createTheme({ lang = 'en', pdfName = '', noindex = false } = {})
     const facts = [
       basics.location?.city && {
         k: L.location,
-        v: [basics.location.city, basics.location.countryCode === 'TH' ? 'Thailand' : basics.location.countryCode]
+        v: [basics.location.city, basics.location.countryCode === 'TH' ? L.country : basics.location.countryCode]
           .filter(Boolean).join(', '),
       },
       current && { k: L.nowAt, v: current.name },
@@ -375,7 +398,7 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">' : ''}
         <p class="t">${c.url ? `<a href="${esc(c.url)}" rel="noopener">${esc(c.name)}</a>` : esc(c.name)}</p>
         <p class="s">${[c.issuer && `${L.issuedBy} ${c.issuer}`, c.date && fmt.date(c.date)]
           .filter(Boolean).map(esc).join(' · ')}</p></li>`))}
-      ${railBlock(L.languages, languages.map((l) => `<li>
+      ${railBlock(L.languages, languages.map((l) => `<li${l.fluency ? '' : ' class="bare"'}>
         <p class="t">${esc(l.language)}</p>
         ${l.fluency ? `<p class="s">${esc(l.fluency)}</p>` : ''}</li>`))}
     </div>
