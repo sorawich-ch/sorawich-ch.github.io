@@ -10,9 +10,12 @@ permissions:
   pages: write
   id-token: write
 
+# Two pushes close together queue instead of racing. Cancelling here would stop
+# a deployment that is already handing the site to Pages, which can leave the
+# live site half updated; the few seconds saved are not worth that.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
