@@ -103,7 +103,7 @@
       "summary": "Let customers of an international money transfer service send money straight to a recipient's Visa card.",
       "highlights": [
         "Built the client-facing API between the front end and the transfer services.",
-        "Integrated the Visa API for secure, reliable credit and debit card transfers."
+        "Integrated the Visa API for credit and debit card transfers."
       ]
     },
     {
@@ -124,7 +124,7 @@
       "endDate": "2022-11",
       "summary": "A dashboard where a gas supplier and its customers track consumption from pipelines, tanks and gas generators, with Microsoft Azure sign-in for staff and role-based access.",
       "highlights": [
-        "Built the APIs behind the dashboard, and refactored the codebase for performance and maintainability."
+        "Built the APIs behind the dashboard, and refactored the existing code to make it faster and easier to change."
       ]
     },
     {
@@ -134,7 +134,7 @@
       "endDate": "2022-10",
       "summary": "A web and mobile platform for trading cryptocurrencies, integrated with the Coinbase exchange, Fireblocks wallets and a payment gateway.",
       "highlights": [
-        "Developed and debugged the core API and back-office features, and improved the functionality and performance of the crypto data feeds."
+        "Developed and debugged the core API and back-office features, and fixed and sped up the crypto data feeds."
       ]
     },
     {
@@ -256,7 +256,7 @@
       "type": "Freelance project",
       "startDate": "2026-02",
       "endDate": "2026-05",
-      "description": "A loan management platform for financing Android and iOS phones: partners originate loans, while owners and admins review them, track payments and manage collections. It serves 5 partners financing 100+ devices and THB 1M+ in loans a month. I built features end to end across the Go API and the Next.js web app (180 commits).",
+      "description": "A loan management platform for financing Android and iOS phones: partners originate loans, while owners and admins review them, track payments and manage collections. Five partners use it to finance 100+ devices and more than THB 1M in loans a month. I built features end to end across the Go API and the Next.js web app (180 commits).",
       "highlights": [
         "Integrated Android device management so financed phones can be locked and unlocked remotely, with enrollment QR codes for partners, a scheduled job that refreshes them, and credit released only after a lock succeeds.",
         "Built automated LINE payment notifications: a scheduled job with a dry-run mode that sends LINE Flex messages for upcoming due dates, full payment and early settlement.",
