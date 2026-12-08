@@ -53,7 +53,7 @@
       "summary": "Go service ใหม่สำหรับติดตามฮาร์ดแวร์ POS ทั้งอุปกรณ์ หมายเลข IMEI และการเคลื่อนย้ายระหว่างศูนย์กระจายสินค้ากับสาขา เป็นผู้นำโปรเจกต์และพัฒนาตั้งแต่เริ่มต้นจนขึ้น production",
       "highlights": [
         "วางโครงสร้างโปรเจกต์ตั้งแต่ศูนย์: Docker, GitLab CI/CD พร้อม security scan, database migration, GitOps Helm values และเอกสาร โดยรันบน GKE ด้วย Workload Identity",
-        "สร้าง scheduled job ที่ sync ข้อมูล IMEI จาก Google BigQuery เข้า MongoDB แล้ว refactor ให้ทำงานเร็วขึ้น",
+        "เขียน scheduled job ที่ sync ข้อมูล IMEI จาก Google BigQuery เข้า MongoDB แล้ว refactor ให้ทำงานเร็วขึ้น",
         "สร้าง API สำหรับการเคลื่อนย้ายทรัพย์สินและประวัติสถานะ ด้วย MongoDB transactions และการจัดการ error แบบมีโครงสร้าง",
         "รักษาจำนวนปัญหาจาก lint ให้เป็นศูนย์ด้วย unit test อัปเกรดเป็น MongoDB driver v2 และนำ token ที่ hard-code ไว้ออกจากขั้นตอน build"
       ]
@@ -80,7 +80,7 @@
       "highlights": [
         "จัดอบรม AI มากกว่า 4 ครั้งให้ developer ทั้ง 9 คนในทีม ครอบคลุมการใช้ Claude Code การเขียน skill และ workflow การพัฒนาด้วย AI ปัจจุบันเพื่อนร่วมทีมใช้ shared skills ได้เองและเริ่มเขียน skill ของตัวเองแล้ว",
         "สร้างและดูแล Claude Code skills ส่วนกลาง 18 ตัวที่เพื่อนร่วมทีม 7 คนใช้งาน ครอบคลุม unit test, API spec จาก source code, QA test case จาก diff, การ self-review ก่อนส่ง QA และการตรวจ idempotency ของ outbox โดย unit-test skill ช่วยลดเวลาเขียน unit test ได้ราว 80%",
-        "สร้าง knowledge hub ของทีมสำหรับ developer, BA/PM และ QA: ตัว generator รวบรวม 715 endpoints จาก 21 services พร้อมสิทธิ์การเข้าถึง มี hook ที่ตรวจพบเมื่อเอกสารความรู้เก่ากว่าโค้ด เพื่อให้ Claude ตรวจทานกับโค้ดก่อนตอบ และคำตอบแยกชัดระหว่าง spec กับสิ่งที่โค้ดทำจริง ทดลองใช้กับผู้ใช้ BA และ QA จริงในเดือนตุลาคม 2026",
+        "จัดทำ knowledge hub ของทีมสำหรับ developer, BA/PM และ QA: ตัว generator รวบรวม 715 endpoints จาก 21 services พร้อมสิทธิ์การเข้าถึง มี hook ที่ตรวจพบเมื่อเอกสารความรู้เก่ากว่าโค้ด เพื่อให้ Claude ตรวจทานกับโค้ดก่อนตอบ และคำตอบแยกชัดระหว่าง spec กับสิ่งที่โค้ดทำจริง ทดลองใช้กับผู้ใช้ BA และ QA จริงในเดือนตุลาคม 2026",
         "บรรยายแบ่งปันความรู้เรื่อง bitmask, worker pool, รูปแบบการจัดการ error แบบใหม่ และโปรเจกต์ hackathon"
       ]
     },
@@ -148,7 +148,7 @@
         "ออกแบบและพัฒนา backend services และ API (Python, FastAPI, Docker) รวมถึงฐานข้อมูล PostgreSQL",
         "พัฒนา web admin dashboard ด้วย React และแอป Android และ iOS ด้วย React Native",
         "เชื่อมข้อมูลจาก wearable ของ Garmin, Fitbit และ Oura และใช้ AWS S3 เก็บไฟล์ และ Amazon Textract ดึงข้อความจากเอกสาร",
-        "สร้าง proof of concept สำหรับฟีเจอร์ใหม่ตามความต้องการของฝ่ายธุรกิจ"
+        "ทำ prototype ฟีเจอร์ใหม่ตามที่ฝ่ายธุรกิจขอ"
       ]
     },
     {
@@ -169,7 +169,7 @@
       "startDate": "2017",
       "endDate": "2017",
       "highlights": [
-        "สร้างเซนเซอร์วัดคุณภาพอากาศด้วย Arduino และติดตั้งเข้ากับโดรนที่ดัดแปลง",
+        "ประกอบเซนเซอร์วัดคุณภาพอากาศด้วย Arduino และติดตั้งเข้ากับโดรนที่ดัดแปลง",
         "สร้าง dashboard ด้วย Laravel สำหรับแสดงค่าที่วัดได้ พร้อมฐานข้อมูล MySQL และ backend API"
       ]
     }
@@ -243,7 +243,7 @@
       "description": "ระบบ browser automation ที่กรอกเว็บฟอร์มหลายขั้นตอนซึ่งต้องทำซ้ำเป็นประจำให้ผู้ใช้หลายคน บนเว็บแอปภายนอกที่ใช้ SSO และไม่มี public API ทำงานอัตโนมัติบน production มาตั้งแต่เดือนมิถุนายน 2026",
       "highlights": [
         "โค้ดทั้งหมดเขียนโดย Claude Code ภายใต้กระบวนการที่มีคนตรวจทุกขั้นซึ่งผมออกแบบเอง: hook บล็อกการแก้โค้ดจนกว่าผมจะอนุมัติแผน ทุกการเปลี่ยนแปลงต้องผ่าน pytest, ruff และ reviewer sub-agent และทุกการแก้บั๊กต้องมี regression test",
-        "สร้างกลไกกู้คืนจาก typed error (login ใหม่หนึ่งครั้งเมื่อ session หมดอายุ, สลับไปใช้ engine สำรองเมื่อหน้าเว็บเปลี่ยน) และกฎห้าม retry หลังกด submit ครั้งสุดท้าย เพื่อให้ความล้มเหลวถูกระบุว่า \"ยังไม่ยืนยัน\" แทนที่จะเสี่ยงสร้างข้อมูลซ้ำ",
+        "สร้างกลไกกู้คืนจาก typed error (login ใหม่หนึ่งครั้งเมื่อ session หมดอายุ, สลับไปใช้ engine สำรองเมื่อหน้าเว็บเปลี่ยน) และวางกฎห้าม retry หลังกด submit ครั้งสุดท้าย เพื่อให้ความล้มเหลวถูกระบุว่า \"ยังไม่ยืนยัน\" แทนที่จะเสี่ยงสร้างข้อมูลซ้ำ",
         "ย้าย production ไปยัง AWS region ในประเทศภายในคืนเดียว เมื่อระบบ sign-in ของเว็บปลายทางเริ่มปฏิเสธ region ต่างประเทศ: ทดสอบด้วย dry run ผู้ใช้คนเดียวก่อน ไม่เกิดข้อมูลซ้ำ และเขียน runbook สำหรับการย้าย region",
         "เข้ารหัส credentials และ session cookies ขณะจัดเก็บ และป้องกัน admin dashboard ด้วย CSRF token, rate limiting และ security test matrix ที่ครอบคลุมทุก endpoint สำหรับทุก role",
         "ลดค่า compute ได้ราว 87% (จาก ≈$24 เหลือ ≈$8 ต่อเดือน) โดยเปิด EC2 เฉพาะช่วงเวลาทำงาน และเขียน offline test กว่า 180 ตัว รวมถึง end-to-end test บน Chromium จริงกับเว็บจำลองของระบบปลายทางที่รันในเครื่อง"
@@ -261,7 +261,7 @@
         "เชื่อมระบบ Android device management ให้ล็อกและปลดล็อกเครื่องที่ผ่อนได้จากระยะไกล พร้อม QR ลงทะเบียนสำหรับ partner, scheduled job ที่รีเฟรช QR และปล่อยเครดิตหลังล็อกเครื่องสำเร็จเท่านั้น",
         "สร้างระบบแจ้งเตือนการชำระผ่าน LINE อัตโนมัติ: scheduled job ที่มีโหมด dry-run ส่ง LINE Flex message สำหรับงวดที่ใกล้ครบกำหนด การชำระครบ และการปิดยอดก่อนกำหนด",
         "เพิ่มการปิดยอดก่อนกำหนด การตรวจสลิปหลายใบ การเคลม และการคืนเครื่องเข้าไปใน flow ของสินเชื่อ",
-        "สร้างระบบเพิ่มองค์กรใหม่ dashboard สำหรับนักลงทุน role IT support และการเชื่อม webhook กับ vendor"
+        "ส่งมอบระบบเพิ่มองค์กรใหม่ dashboard สำหรับนักลงทุน role IT support และการเชื่อม webhook กับ vendor"
       ],
       "keywords": ["Go", "Echo", "MongoDB", "Next.js", "TypeScript", "AWS S3", "AWS CDK", "LINE Messaging API", "Android MDM"]
     },

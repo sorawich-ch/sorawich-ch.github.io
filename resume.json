@@ -53,7 +53,7 @@
       "summary": "A new Go service that tracks POS hardware: devices, IMEIs and their movement between distribution centers and stores. I lead the project and built it from zero to production.",
       "highlights": [
         "Set up the project from scratch: Docker, GitLab CI/CD with security scans, database migrations, GitOps Helm values and docs, running on GKE with Workload Identity.",
-        "Built a scheduled job that syncs IMEI data from Google BigQuery into MongoDB, then refactored it to run faster.",
+        "Wrote a scheduled job that syncs IMEI data from Google BigQuery into MongoDB, then refactored it to run faster.",
         "Built the asset movement and state-history APIs with MongoDB transactions and structured error handling.",
         "Kept lint at zero issues with unit tests, upgraded to MongoDB driver v2 and removed a hard-coded token from the build."
       ]
@@ -80,7 +80,7 @@
       "highlights": [
         "Ran 4+ AI training sessions for all 9 developers on Claude Code, writing skills and the AI-assisted workflow. Teammates now use the shared skills on their own and have started writing their own.",
         "Built and maintain 18 shared Claude Code skills used by 7 teammates, covering unit tests, API specs from source code, QA test cases from a diff, a pre-QA self-review and an outbox idempotency audit. The unit-test skill cuts the time to write unit tests by about 80%.",
-        "Built a team knowledge hub for developers, BA/PM and QA: a generator catalogs 715 endpoints across 21 services with their permissions, a hook flags knowledge that is older than the code so Claude re-checks before answering, and answers separate the spec from what the code does. Trialled it with BA and QA users in October 2026.",
+        "Created a team knowledge hub for developers, BA/PM and QA: a generator catalogs 715 endpoints across 21 services with their permissions, a hook flags knowledge that is older than the code so Claude re-checks before answering, and answers separate the spec from what the code does. Trialled it with BA and QA users in October 2026.",
         "Gave knowledge sessions on bitmasks, worker pools, a new error-handling pattern and the hackathon project."
       ]
     },
@@ -146,9 +146,9 @@
       "summary": "A health platform with a mobile app, an admin dashboard and integrations with wearable devices.",
       "highlights": [
         "Designed and built the backend services and APIs (Python, FastAPI, Docker) and the PostgreSQL database.",
-        "Built the web admin dashboard in React and the Android and iOS app in React Native.",
+        "Developed the web admin dashboard in React and the Android and iOS app in React Native.",
         "Integrated data from Garmin, Fitbit and Oura wearables, and used AWS S3 for files and Amazon Textract to extract text from documents.",
-        "Built proofs of concept for new features requested by the business."
+        "Prototyped new features the business asked for."
       ]
     },
     {
@@ -169,7 +169,7 @@
       "startDate": "2017",
       "endDate": "2017",
       "highlights": [
-        "Built an Arduino air-quality sensor and integrated it into a modified drone.",
+        "Assembled an Arduino air-quality sensor and fitted it to a modified drone.",
         "Built a Laravel dashboard for the readings, with a MySQL database and backend APIs."
       ]
     }
@@ -229,7 +229,7 @@
       "startDate": "2026-07",
       "description": "An online store for Thai handwriting fonts, built end to end for a client. Customers try fonts in a live preview, pay by PromptPay QR and get their files by email once an admin approves the payment slip.",
       "highlights": [
-        "Built the Go (Echo) API on MongoDB and the Next.js storefront and admin, deployed on AWS with font files in a private S3 bucket.",
+        "Developed the Go (Echo) API on MongoDB and the Next.js storefront and admin, deployed on AWS with font files in a private S3 bucket.",
         "Built a live font preview with adjustable size and side-by-side weights, lazy-loading font files so the catalog stays fast.",
         "Automated delivery: approving an order sends a branded email with expiring per-file download links and a one-click ZIP of the order.",
         "Added a sales dashboard, bundle promotions and an affiliate program with paid membership tiers and commissions."
@@ -243,7 +243,7 @@
       "description": "Browser automation that completes a recurring multi-step web-form workflow for several users on a third-party, SSO-protected web app with no public API. Running unattended in production since June 2026.",
       "highlights": [
         "All code written by Claude Code under a human-in-the-loop process I designed: a hook blocks edits until I approve the plan, every change passes pytest, ruff and a reviewer sub-agent, and every bug fix ships with a regression test.",
-        "Built recovery on typed errors (one re-login for an expired session, a fallback engine for a changed page) and a rule never to retry after the final submit, so a failure is flagged as unconfirmed instead of risking a duplicate record.",
+        "Built recovery on typed errors (one re-login for an expired session, a fallback engine for a changed page) and set a rule never to retry after the final submit, so a failure is flagged as unconfirmed instead of risking a duplicate record.",
         "Moved production to an in-country AWS region in one evening when the target's sign-in began rejecting the overseas region: validated it with a single-user dry run first, with no duplicate records, and wrote a region-move runbook.",
         "Encrypted credentials and session cookies at rest, and protected the admin dashboard with CSRF tokens, rate limiting and a security test matrix covering every endpoint for every role.",
         "Cut compute cost by about 87% (≈$24 to ≈$8 a month) by running EC2 only during working windows, and wrote 180+ offline tests plus end-to-end tests in real Chromium against a local fake of the target app."
@@ -261,7 +261,7 @@
         "Integrated Android device management so financed phones can be locked and unlocked remotely, with enrollment QR codes for partners, a scheduled job that refreshes them, and credit released only after a lock succeeds.",
         "Built automated LINE payment notifications: a scheduled job with a dry-run mode that sends LINE Flex messages for upcoming due dates, full payment and early settlement.",
         "Added early settlement, multi-slip payment review, claims and device returns to the loan lifecycle.",
-        "Built organization onboarding, an investor dashboard, an IT support role and a vendor webhook integration."
+        "Shipped organization onboarding, an investor dashboard, an IT support role and a vendor webhook integration."
       ],
       "keywords": ["Go", "Echo", "MongoDB", "Next.js", "TypeScript", "AWS S3", "AWS CDK", "LINE Messaging API", "Android MDM"]
     },
